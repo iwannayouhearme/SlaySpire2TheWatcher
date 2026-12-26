@@ -1,0 +1,12 @@
+{
+  "WATCHERMOD-CALM.title": "平静",
+  "WATCHERMOD-CALM.description": "姿态。退出此姿态时获得2点能量。",
+  "WATCHERMOD-WRATH.title": "愤怒",
+  "WATCHERMOD-WRATH.description": "姿态。造成和受到的攻击伤害翻倍。",
+  "WATCHERMOD-DIVINITY.title": "神格",
+  "WATCHERMOD-DIVINITY.description": "姿态。进入时获得3点能量，造成3倍攻击伤害；下回合开始时退出。",
+  "WATCHERMOD-MANTRA.title": "真言",
+  "WATCHERMOD-MANTRA.description": "累积达到10点时进入[gold]神格[/gold]。",
+  "WATCHERMOD-MARK.title": "印记",
+  "WATCHERMOD-MARK.description": "当印记被触发时，目标失去等同于印记层数的生命值。"
+}

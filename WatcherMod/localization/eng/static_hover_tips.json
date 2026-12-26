@@ -1,0 +1,12 @@
+{
+  "WATCHERMOD-CALM.title": "Calm",
+  "WATCHERMOD-CALM.description": "Stance. Upon exiting this Stance, gain 2 Energy.",
+  "WATCHERMOD-WRATH.title": "Wrath",
+  "WATCHERMOD-WRATH.description": "Stance. Deal and receive double Attack damage.",
+  "WATCHERMOD-DIVINITY.title": "Divinity",
+  "WATCHERMOD-DIVINITY.description": "Stance. Gain 3 Energy on enter and deal triple Attack damage. Exit at start of next turn.",
+  "WATCHERMOD-MANTRA.title": "Mantra",
+  "WATCHERMOD-MANTRA.description": "When you obtain 10 Mantra, enter [gold]Divinity[/gold].",
+  "WATCHERMOD-MARK.title": "Mark",
+  "WATCHERMOD-MARK.description": "When triggered, the enemy loses HP equal to its Mark."
+}

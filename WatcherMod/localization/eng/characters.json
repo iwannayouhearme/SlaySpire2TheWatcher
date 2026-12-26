@@ -1,0 +1,18 @@
+{
+  "WATCHERMOD-WATCHER_CHARACTER.title": "The Watcher",
+  "WATCHERMOD-WATCHER_CHARACTER.shortTitle": "Watcher",
+  "WATCHERMOD-WATCHER_CHARACTER.titleObject": "the Watcher",
+  "WATCHERMOD-WATCHER_CHARACTER.description": "A blind ascetic who has come to \"Evaluate\" the Spire.\nMaster of the divine Stances.",
+  "WATCHERMOD-WATCHER_CHARACTER.pronounObject": "her",
+  "WATCHERMOD-WATCHER_CHARACTER.possessiveAdjective": "her",
+  "WATCHERMOD-WATCHER_CHARACTER.pronounPossessive": "hers",
+  "WATCHERMOD-WATCHER_CHARACTER.pronounSubject": "she",
+  "WATCHERMOD-WATCHER_CHARACTER.goldMonologue": "Gold is fleeting, yet it reveals much about the world.",
+  "WATCHERMOD-WATCHER_CHARACTER.eventDeathPrevention": "A moment of sudden clarity pulls you back from the brink.",
+  "WATCHERMOD-WATCHER_CHARACTER.aromaPrinciple": "Sandalwood and lotus soothe the restless mind.",
+  "WATCHERMOD-WATCHER_CHARACTER.cardsModifierTitle": "Purple Cards",
+  "WATCHERMOD-WATCHER_CHARACTER.cardsModifierDescription": "Watcher cards appear in rewards and shops.",
+  "WATCHERMOD-WATCHER_CHARACTER.banter.alive.endTurnPing": "Stay focused. Act with clarity.",
+  "WATCHERMOD-WATCHER_CHARACTER.banter.dead.endTurnPing": "She rests in stillness.",
+  "WATCHERMOD-WATCHER_CHARACTER.unlockText": "The Watcher is ready to play."
+}

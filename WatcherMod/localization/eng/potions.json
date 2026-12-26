@@ -1,0 +1,11 @@
+{
+  "WATCHERMOD-BOTTLED_MIRACLE.title": "Bottled Miracle",
+  "WATCHERMOD-BOTTLED_MIRACLE.description": "Add 2 [gold]Miracles[/gold] into your hand.",
+  "WATCHERMOD-BOTTLED_MIRACLE.selectionScreenPrompt": "Choose target.",
+  "WATCHERMOD-STANCE_POTION.title": "Stance Potion",
+  "WATCHERMOD-STANCE_POTION.description": "Enter [gold]Calm[/gold] or [gold]Wrath[/gold].",
+  "WATCHERMOD-STANCE_POTION.selectionScreenPrompt": "Choose a stance.",
+  "WATCHERMOD-AMBROSIA.title": "Ambrosia",
+  "WATCHERMOD-AMBROSIA.description": "Enter [gold]Divinity[/gold].",
+  "WATCHERMOD-AMBROSIA.selectionScreenPrompt": "Choose target."
+}

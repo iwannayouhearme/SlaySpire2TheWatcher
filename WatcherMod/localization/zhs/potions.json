@@ -1,0 +1,11 @@
+{
+  "WATCHERMOD-BOTTLED_MIRACLE.title": "瓶装奇迹",
+  "WATCHERMOD-BOTTLED_MIRACLE.description": "将2张[gold]奇迹[/gold]加入你的手牌。",
+  "WATCHERMOD-BOTTLED_MIRACLE.selectionScreenPrompt": "选择目标。",
+  "WATCHERMOD-STANCE_POTION.title": "姿态药水",
+  "WATCHERMOD-STANCE_POTION.description": "进入[gold]平静[/gold]或[gold]愤怒[/gold]。",
+  "WATCHERMOD-STANCE_POTION.selectionScreenPrompt": "选择一种姿态。",
+  "WATCHERMOD-AMBROSIA.title": "仙馔密酒",
+  "WATCHERMOD-AMBROSIA.description": "进入[gold]神格[/gold]。",
+  "WATCHERMOD-AMBROSIA.selectionScreenPrompt": "选择目标。"
+}

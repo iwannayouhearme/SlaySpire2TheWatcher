@@ -1,0 +1,18 @@
+{
+  "WATCHERMOD-WATCHER_CHARACTER.title": "观者",
+  "WATCHERMOD-WATCHER_CHARACTER.shortTitle": "观者",
+  "WATCHERMOD-WATCHER_CHARACTER.titleObject": "观者",
+  "WATCHERMOD-WATCHER_CHARACTER.description": "一位失明的苦行僧，\n前来「评估」这座高塔。\n精通神圣的姿态转换。",
+  "WATCHERMOD-WATCHER_CHARACTER.pronounObject": "她",
+  "WATCHERMOD-WATCHER_CHARACTER.possessiveAdjective": "她的",
+  "WATCHERMOD-WATCHER_CHARACTER.pronounPossessive": "她的",
+  "WATCHERMOD-WATCHER_CHARACTER.pronounSubject": "她",
+  "WATCHERMOD-WATCHER_CHARACTER.goldMonologue": "金币虽是身外之物，却也能映照人心。",
+  "WATCHERMOD-WATCHER_CHARACTER.eventDeathPrevention": "刹那间的顿悟将你从死亡边缘唤回。",
+  "WATCHERMOD-WATCHER_CHARACTER.aromaPrinciple": "莲花与檀香的淡雅气息，令纷乱的心绪重归澄明。",
+  "WATCHERMOD-WATCHER_CHARACTER.cardsModifierTitle": "紫色卡牌",
+  "WATCHERMOD-WATCHER_CHARACTER.cardsModifierDescription": "观者的卡牌将出现在奖励与商店中。",
+  "WATCHERMOD-WATCHER_CHARACTER.banter.alive.endTurnPing": "沉心静气，莫要犹豫。",
+  "WATCHERMOD-WATCHER_CHARACTER.banter.dead.endTurnPing": "她已归于寂静。",
+  "WATCHERMOD-WATCHER_CHARACTER.unlockText": "观者已可供游玩。"
+}

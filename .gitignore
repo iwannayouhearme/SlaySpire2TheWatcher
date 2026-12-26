@@ -1,0 +1,22 @@
+# Godot & build outputs
+.godot/
+bin/
+obj/
+tools/**/bin/
+tools/**/obj/
+tools/ApiInspector/out/
+
+# Compiled artifacts
+*.dll
+*.pdb
+*.pck
+
+# IDE & OS
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
