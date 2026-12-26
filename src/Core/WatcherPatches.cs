@@ -1,11 +1,15 @@
 using System.Reflection;
+using BaseLib.Utils.NodeFactories;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
+using MegaCrit.Sts2.Core.Nodes.RestSite;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
+using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 using WatcherMod.Character;
 using WatcherMod.Extensions;
 
@@ -114,6 +118,94 @@ public static class WatcherMultiplayerLoadBgPatch
         catch (Exception ex)
         {
             MainFile.Logger.Warn($"Failed to update multiplayer load game background: {ex.Message}");
+        }
+    }
+}
+
+[HarmonyPatch(typeof(NRestSiteCharacter), nameof(NRestSiteCharacter.Create))]
+public static class WatcherRestSiteVisualPatch
+{
+    private static readonly FieldInfo? CharIndexField = AccessTools.Field(typeof(NRestSiteCharacter), "_characterIndex");
+
+    [HarmonyPrefix]
+    public static bool UseWatcherRestSiteVisual(Player player, int characterIndex, ref NRestSiteCharacter? __result)
+    {
+        if (player.Character is not WatcherCharacter) return true;
+
+        try
+        {
+            var path = "watcher_combat.png".CharacterUiPath();
+            var tex = ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
+            if (tex == null) return true;
+
+            var node = NodeFactory<NRestSiteCharacter>.CreateFromResource(tex);
+            node.Player = player;
+            CharIndexField?.SetValue(node, characterIndex);
+            node.Scale = new Vector2(0.85f, 0.85f);
+            __result = node;
+            return false;
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"Failed to create Watcher rest site visual: {ex.Message}");
+            return true;
+        }
+    }
+}
+
+[HarmonyPatch(typeof(NMerchantRoom), nameof(NMerchantRoom._Ready))]
+public static class WatcherMerchantVisualPatch
+{
+    private static readonly FieldInfo? PlayersField = typeof(NMerchantRoom)
+        .GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+        .FirstOrDefault(f => typeof(IReadOnlyList<Player>).IsAssignableFrom(f.FieldType));
+
+    private static readonly FieldInfo? PlayerVisualsField = typeof(NMerchantRoom)
+        .GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+        .FirstOrDefault(f => f.FieldType == typeof(List<NMerchantCharacter>));
+
+    [HarmonyPostfix]
+    public static void ReplaceWatcherMerchantVisual(NMerchantRoom __instance)
+    {
+        try
+        {
+            if (PlayersField?.GetValue(__instance) is not IReadOnlyList<Player> players) return;
+            var visualsList = PlayerVisualsField?.GetValue(__instance) as List<NMerchantCharacter>;
+            var visualsRo = __instance.PlayerVisuals;
+            if (visualsRo == null) return;
+
+            var path = "watcher_combat.png".CharacterUiPath();
+            var tex = ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
+            if (tex == null) return;
+
+            int count = Math.Min(players.Count, visualsRo.Count);
+            for (int i = 0; i < count; i++)
+            {
+                if (players[i].Character is not WatcherCharacter) continue;
+                var oldNode = visualsRo[i];
+                if (oldNode == null) continue;
+                var parent = oldNode.GetParent();
+                if (parent == null) continue;
+
+                var replacement = NodeFactory<NMerchantCharacter>.CreateFromResource(tex);
+                replacement.Name = oldNode.Name;
+                replacement.Position = oldNode.Position;
+                replacement.Scale = oldNode.Scale * 0.9f;
+                replacement.ZIndex = oldNode.ZIndex;
+
+                int idx = oldNode.GetIndex();
+                parent.RemoveChild(oldNode);
+                parent.AddChild(replacement);
+                parent.MoveChild(replacement, idx);
+                oldNode.QueueFree();
+
+                if (visualsList != null && i < visualsList.Count)
+                    visualsList[i] = replacement;
+            }
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"Failed to replace Watcher merchant visual: {ex.Message}");
         }
     }
 }
