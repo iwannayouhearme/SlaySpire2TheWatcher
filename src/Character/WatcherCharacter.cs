@@ -3,6 +3,7 @@ using BaseLib.Utils.NodeFactories;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using WatcherMod.Cards.Basic;
 using WatcherMod.Extensions;
 using WatcherMod.Relics;
@@ -15,6 +16,18 @@ public class WatcherCharacter : PlaceholderCharacterModel
     public static readonly Color PurpleColor = new("a855f7");
 
     public override string PlaceholderID => "silent";
+
+    public override NCreatureVisuals? CreateCustomVisuals()
+    {
+        var path = "watcher_combat.png".CharacterUiPath();
+        if (ResourceLoader.Exists(path))
+        {
+            var tex = ResourceLoader.Load<Texture2D>(path);
+            if (tex != null)
+                return NodeFactory<NCreatureVisuals>.CreateFromResource(tex);
+        }
+        return base.CreateCustomVisuals();
+    }
 
     public override Color NameColor => PurpleColor;
     public override CharacterGender Gender => CharacterGender.Feminine;

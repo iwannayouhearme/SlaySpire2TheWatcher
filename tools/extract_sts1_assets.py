@@ -360,15 +360,23 @@ def main():
         pout.save(IMG / "potions" / "outline" / "potion.png")
         print(f"Composited {len(potion_specs)} potion sprites (+ fallbacks)")
 
-        # 5. Character UI & Energy icons
-        btn = Image.open(io.BytesIO(z.read("images/ui/charSelect/watcherButton.png"))).convert("RGBA")
-        fit_contain(btn, 256, 256, pad=0).save(IMG / "charui" / "char_select_watcher.png")
-        locked = ImageEnhance.Color(btn).enhance(0.1)
-        locked = ImageEnhance.Brightness(locked).enhance(0.55)
-        fit_contain(locked, 256, 256, pad=0).save(IMG / "charui" / "char_select_watcher_locked.png")
-        fit_contain(btn, 64, 64, pad=2).save(IMG / "charui" / "character_icon_watcher.png")
-        fit_contain(btn, 64, 64, pad=4).save(IMG / "charui" / "map_marker_watcher.png")
-        fit_contain(btn, 256, 256, pad=8).save(MOD_DIR / "mod_image.png")
+        # 5. Character UI & Energy icons (use authentic watcherPortrait.jpg — NOT legacy stick-figure watcherButton.png)
+        portrait = Image.open(io.BytesIO(z.read("images/ui/charSelect/watcherPortrait.jpg"))).convert("RGBA")
+        # Full-screen character select background (1920x1080)
+        fit_cover(portrait, 1920, 1080).save(IMG / "charui" / "char_select_bg_watcher.png")
+        # Centered face/hair/blindfold square crop (560x560) matching Ironclad/Silent button framing
+        face_crop = portrait.crop((720, 160, 1280, 720))
+        face_crop.resize((256, 256), Image.Resampling.LANCZOS).save(IMG / "charui" / "char_select_watcher.png")
+        locked = ImageEnhance.Color(face_crop).enhance(0.12)
+        locked = ImageEnhance.Brightness(locked).enhance(0.45)
+        locked.resize((256, 256), Image.Resampling.LANCZOS).save(IMG / "charui" / "char_select_watcher_locked.png")
+        face_crop.resize((64, 64), Image.Resampling.LANCZOS).save(IMG / "charui" / "character_icon_watcher.png")
+        face_crop.resize((64, 64), Image.Resampling.LANCZOS).save(IMG / "charui" / "map_marker_watcher.png")
+        face_crop.resize((256, 256), Image.Resampling.LANCZOS).save(MOD_DIR / "mod_image.png")
+
+        # Render authentic StS1 Spine 3.4.02 idle combat sprite
+        from render_watcher_spine import render_watcher_idle
+        render_watcher_idle(IMG / "charui" / "watcher_combat.png")
 
         # Purple energy orb composited from StS1 topPanel/purple layers
         orb = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
