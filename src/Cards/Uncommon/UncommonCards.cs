@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
@@ -21,6 +22,7 @@ namespace WatcherMod.Cards.Uncommon;
 public class BattleHymn() : WatcherCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BattleHymnPower>(1)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Smite>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -33,6 +35,7 @@ public class BattleHymn() : WatcherCard(1, CardType.Power, CardRarity.Uncommon, 
 public class CarveReality() : WatcherCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Smite>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -55,6 +58,7 @@ public class Collect() : WatcherCard(0, CardType.Skill, CardRarity.Uncommon, Tar
 {
     protected override bool HasEnergyCostX => true;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Miracle>(true)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -88,6 +92,7 @@ public class Conclude() : WatcherCard(1, CardType.Attack, CardRarity.Uncommon, T
 public class DeceiveReality() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Safety>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -140,6 +145,8 @@ public class Fasting() : WatcherCard(2, CardType.Power, CardRarity.Uncommon, Tar
 public class FearNoEvil() : WatcherCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CalmStancePower>()];
+    protected override bool ShouldGlowGoldInternal => CombatState?.HittableEnemies.Any(e => e.Monster?.IntendsToAttack == true) == true;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -205,6 +212,8 @@ public class Foresight() : WatcherCard(1, CardType.Power, CardRarity.Uncommon, T
 public class Indignation() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VulnerablePower>(3)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WrathStancePower>()];
+    protected override bool ShouldGlowGoldInternal => Owner != null && WatcherStanceCmd.IsInStance(Owner, WatcherStance.Wrath);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -225,6 +234,8 @@ public class Indignation() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon,
 public class InnerPeace() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CalmStancePower>()];
+    protected override bool ShouldGlowGoldInternal => Owner != null && WatcherStanceCmd.IsInStance(Owner, WatcherStance.Calm);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -240,6 +251,7 @@ public class InnerPeace() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, 
 public class LikeWater() : WatcherCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<LikeWaterPower>(5)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CalmStancePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -252,6 +264,7 @@ public class LikeWater() : WatcherCard(1, CardType.Power, CardRarity.Uncommon, T
 public class Meditate() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CalmStancePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -329,6 +342,12 @@ public class Perseverance() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon
 public class Pray() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<MantraPower>(3)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<MantraPower>(),
+        HoverTipFactory.FromPower<DivinityStancePower>(),
+        HoverTipFactory.FromCard<Insight>()
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -345,6 +364,7 @@ public class Pray() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, Target
 public class ReachHeaven() : WatcherCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10, ValueProp.Move)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<ThroughViolence>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -366,6 +386,7 @@ public class ReachHeaven() : WatcherCard(2, CardType.Attack, CardRarity.Uncommon
 public class Rushdown() : WatcherCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RushdownPower>(2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WrathStancePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -382,6 +403,8 @@ public class Sanctity() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, Ta
         new BlockVar(6, ValueProp.Move),
         new CardsVar(2)
     ];
+
+    protected override bool ShouldGlowGoldInternal => Owner != null && WatcherStanceCmd.LastCardWas(Owner, CardType.Skill);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -448,6 +471,7 @@ public class SignatureMove() : WatcherCard(2, CardType.Attack, CardRarity.Uncomm
 public class SimmeringFury() : WatcherCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SimmeringFuryPower>(2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WrathStancePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -460,6 +484,7 @@ public class SimmeringFury() : WatcherCard(1, CardType.Skill, CardRarity.Uncommo
 public class Study() : WatcherCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StudyPower>(1)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Insight>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -517,6 +542,8 @@ public class Tantrum() : WatcherCard(1, CardType.Attack, CardRarity.Uncommon, Ta
         new DamageVar(3, ValueProp.Move),
         new RepeatVar(3)
     ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WrathStancePower>()];
 
     public override CardLocation ModifyCardPlayResultLocation(CardModel card, bool isAutoPlay, ResourceInfo resources, CardLocation cardLocation)
     {
@@ -653,6 +680,11 @@ public class WindmillStrike() : WatcherCard(2, CardType.Attack, CardRarity.Uncom
 public class Worship() : WatcherCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<MantraPower>(5)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<MantraPower>(),
+        HoverTipFactory.FromPower<DivinityStancePower>()
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

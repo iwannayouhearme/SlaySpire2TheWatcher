@@ -37,7 +37,7 @@ def collect_models():
         text = cs.read_text(encoding="utf-8")
         for m in CLASS_RE.finditer(text):
             cls, bases = m.group(1), m.group(2)
-            if "WatcherCard" in bases or "WatcherTokenCard" in bases:
+            if "WatcherCard" in bases or "WatcherTokenCard" in bases or "WatcherOptionCard" in bases:
                 cards.append(cls)
             elif "WatcherPower" in bases:
                 powers.append(cls)

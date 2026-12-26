@@ -1,6 +1,7 @@
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -20,6 +21,13 @@ public class CalmStancePower : WatcherPower
         return Task.CompletedTask;
     }
 
+    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player == Owner.Player)
+            WatcherStanceVfx.EnsureStanceVfx(Owner, WatcherStance.Calm);
+        return Task.CompletedTask;
+    }
+
     public override Task AfterRemoved(Creature oldOwner)
     {
         if (!oldOwner.HasPower<CalmStancePower>() && !oldOwner.HasPower<WrathStancePower>() && !oldOwner.HasPower<DivinityStancePower>())
@@ -36,6 +44,13 @@ public class WrathStancePower : WatcherPower
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
         WatcherStanceVfx.UpdateStanceVfx(Owner, WatcherStance.Wrath, playEntryBurst: true);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player == Owner.Player)
+            WatcherStanceVfx.EnsureStanceVfx(Owner, WatcherStance.Wrath);
         return Task.CompletedTask;
     }
 
@@ -62,6 +77,13 @@ public class DivinityStancePower : WatcherPower
     public override Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
         WatcherStanceVfx.UpdateStanceVfx(Owner, WatcherStance.Divinity, playEntryBurst: true);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player == Owner.Player)
+            WatcherStanceVfx.EnsureStanceVfx(Owner, WatcherStance.Divinity);
         return Task.CompletedTask;
     }
 

@@ -9,6 +9,17 @@ public static class WatcherStanceVfx
 {
     private const string AuraNodeName = "WatcherStanceAura";
 
+    public static void EnsureStanceVfx(Creature? creature, WatcherStance stance)
+    {
+        if (creature == null || stance == WatcherStance.None) return;
+        var room = NCombatRoom.Instance;
+        if (room == null) return;
+        var visuals = room.GetCreatureNode(creature)?.Visuals;
+        if (visuals == null) return;
+        if (visuals.GetNodeOrNull<Node>(AuraNodeName) == null)
+            UpdateStanceVfx(creature, stance, playEntryBurst: false);
+    }
+
     public static void UpdateStanceVfx(Creature? creature, WatcherStance stance, bool playEntryBurst = true)
     {
         if (creature == null) return;

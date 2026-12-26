@@ -21,3 +21,10 @@ public abstract class WatcherTokenCard(int cost, CardType type, TargetType targe
 {
     public override bool CanBeGeneratedInCombat => false;
 }
+
+[Pool(typeof(WatcherCardPool))]
+public abstract class WatcherOptionCard(CardType type, TargetType target)
+    : WatcherCard(-2, type, CardRarity.Token, target, false)
+{
+    public override bool CanBeGeneratedInCombat => false;
+}

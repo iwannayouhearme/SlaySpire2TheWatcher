@@ -1,6 +1,7 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -103,6 +104,7 @@ public class Expunger() : WatcherTokenCard(1, CardType.Attack, TargetType.AnyEne
 public class Beta() : WatcherTokenCard(2, CardType.Skill, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Omega>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -127,7 +129,7 @@ public class Omega() : WatcherTokenCard(3, CardType.Power, TargetType.Self)
     protected override void OnUpgrade() => DynamicVars["OmegaPower"].UpgradeValueBy(10);
 }
 
-public class BecomeAlmightyOption() : WatcherTokenCard(-2, CardType.Power, TargetType.Self)
+public class BecomeAlmightyOption() : WatcherOptionCard(CardType.Power, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(3)];
 
@@ -139,7 +141,7 @@ public class BecomeAlmightyOption() : WatcherTokenCard(-2, CardType.Power, Targe
     protected override void OnUpgrade() => DynamicVars.Strength.UpgradeValueBy(1);
 }
 
-public class FameAndFortuneOption() : WatcherTokenCard(-2, CardType.Skill, TargetType.Self)
+public class FameAndFortuneOption() : WatcherOptionCard(CardType.Skill, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new GoldVar(25)];
 
@@ -151,7 +153,7 @@ public class FameAndFortuneOption() : WatcherTokenCard(-2, CardType.Skill, Targe
     protected override void OnUpgrade() => DynamicVars.Gold.UpgradeValueBy(5);
 }
 
-public class LiveForeverOption() : WatcherTokenCard(-2, CardType.Power, TargetType.Self)
+public class LiveForeverOption() : WatcherOptionCard(CardType.Power, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(6)];
 
@@ -163,7 +165,7 @@ public class LiveForeverOption() : WatcherTokenCard(-2, CardType.Power, TargetTy
     protected override void OnUpgrade() => DynamicVars["PlatingPower"].UpgradeValueBy(2);
 }
 
-public class ChooseCalmOption() : WatcherTokenCard(-2, CardType.Skill, TargetType.Self)
+public class ChooseCalmOption() : WatcherOptionCard(CardType.Skill, TargetType.Self)
 {
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -171,7 +173,7 @@ public class ChooseCalmOption() : WatcherTokenCard(-2, CardType.Skill, TargetTyp
     }
 }
 
-public class ChooseWrathOption() : WatcherTokenCard(-2, CardType.Skill, TargetType.Self)
+public class ChooseWrathOption() : WatcherOptionCard(CardType.Skill, TargetType.Self)
 {
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

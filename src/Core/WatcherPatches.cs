@@ -1,8 +1,10 @@
+using System.Reflection;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using WatcherMod.Character;
 using WatcherMod.Extensions;
@@ -38,7 +40,11 @@ public static class WatcherCharSelectBgPatch
     [HarmonyPostfix]
     public static void UpdateSelectBackground(NCharacterSelectScreen __instance, CharacterModel characterModel)
     {
-        var bgContainer = __instance._bgContainer;
+        ApplyBackground(__instance._bgContainer, characterModel is WatcherCharacter);
+    }
+
+    public static void ApplyBackground(Control? bgContainer, bool isWatcher)
+    {
         if (bgContainer == null) return;
 
         var existing = bgContainer.GetNodeOrNull<Node>(BgNodeName);
@@ -48,7 +54,7 @@ public static class WatcherCharSelectBgPatch
             existing.QueueFree();
         }
 
-        if (characterModel is WatcherCharacter)
+        if (isWatcher)
         {
             foreach (var child in bgContainer.GetChildren())
             {
@@ -77,6 +83,37 @@ public static class WatcherCharSelectBgPatch
             {
                 if (child is CanvasItem ci) ci.Visible = true;
             }
+        }
+    }
+}
+
+[HarmonyPatch(typeof(NMultiplayerLoadGameScreen), "AfterMultiplayerStarted")]
+public static class WatcherMultiplayerLoadBgPatch
+{
+    private static readonly FieldInfo? LobbyField = typeof(NMultiplayerLoadGameScreen)
+        .GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+        .FirstOrDefault(f => f.FieldType == typeof(LoadRunLobby));
+
+    [HarmonyPostfix]
+    public static void UpdateLoadGameBackground(NMultiplayerLoadGameScreen __instance)
+    {
+        try
+        {
+            if (LobbyField?.GetValue(__instance) is not LoadRunLobby lobby) return;
+            var localNetId = lobby.NetService?.NetId;
+            var players = lobby.Run?.Players;
+            if (players == null) return;
+
+            var localPlayer = players.FirstOrDefault(p => p.NetId == localNetId);
+            if (localPlayer == null) return;
+
+            var watcherId = ModelDb.Character<WatcherCharacter>().Id;
+            bool isWatcher = localPlayer.CharacterId == watcherId;
+            WatcherCharSelectBgPatch.ApplyBackground(__instance._bgContainer, isWatcher);
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"Failed to update multiplayer load game background: {ex.Message}");
         }
     }
 }

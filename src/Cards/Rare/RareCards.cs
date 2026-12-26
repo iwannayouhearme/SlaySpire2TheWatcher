@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -14,6 +15,7 @@ namespace WatcherMod.Cards.Rare;
 public class Alpha() : WatcherCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Beta>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -29,6 +31,7 @@ public class Alpha() : WatcherCard(1, CardType.Skill, CardRarity.Rare, TargetTyp
 public class Blasphemy() : WatcherCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<DivinityStancePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -63,6 +66,7 @@ public class ConjureBlade() : WatcherCard(0, CardType.Skill, CardRarity.Rare, Ta
 {
     protected override bool HasEnergyCostX => true;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Expunger>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -80,6 +84,7 @@ public class DeusExMachina() : WatcherCard(-2, CardType.Skill, CardRarity.Rare, 
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Unplayable, CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Miracle>()];
 
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
@@ -113,6 +118,11 @@ public class DevaForm() : WatcherCard(3, CardType.Power, CardRarity.Rare, Target
 public class Devotion() : WatcherCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DevotionPower>(2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<MantraPower>(),
+        HoverTipFactory.FromPower<DivinityStancePower>()
+    ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -137,6 +147,7 @@ public class Establishment() : WatcherCard(1, CardType.Power, CardRarity.Rare, T
 public class Judgment() : WatcherCard(1, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("Threshold", 30)];
+    protected override bool ShouldGlowGoldInternal => CombatState?.HittableEnemies.Any(e => e.CurrentHp <= DynamicVars["Threshold"].IntValue) == true;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -208,7 +219,7 @@ public class Omniscience() : WatcherCard(4, CardType.Skill, CardRarity.Rare, Tar
         }
 
         // Play twice and exhaust cleanly without duplicating cards into discard
-        var copy = CombatState.CreateCard(picked, Owner);
+        var copy = CombatState.CreateCard(picked.CanonicalInstance, Owner);
         if (picked.IsUpgraded && copy.IsUpgradable && !copy.IsUpgraded)
             CardCmd.Upgrade(copy);
         picked.ExhaustOnNextPlay = true;

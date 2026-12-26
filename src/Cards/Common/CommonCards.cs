@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -53,6 +54,7 @@ public class Consecrate() : WatcherCard(0, CardType.Attack, CardRarity.Common, T
 public class Crescendo() : WatcherCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WrathStancePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -69,6 +71,8 @@ public class CrushJoints() : WatcherCard(1, CardType.Attack, CardRarity.Common, 
         new DamageVar(8, ValueProp.Move),
         new PowerVar<VulnerablePower>(1)
     ];
+
+    protected override bool ShouldGlowGoldInternal => Owner != null && WatcherStanceCmd.LastCardWas(Owner, CardType.Skill);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -151,6 +155,7 @@ public class EmptyFist() : WatcherCard(1, CardType.Attack, CardRarity.Common, Ta
 public class Evaluate() : WatcherCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Insight>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -220,6 +225,8 @@ public class FollowUp() : WatcherCard(1, CardType.Attack, CardRarity.Common, Tar
         new EnergyVar(1)
     ];
 
+    protected override bool ShouldGlowGoldInternal => Owner != null && WatcherStanceCmd.LastCardWas(Owner, CardType.Attack);
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
@@ -240,14 +247,17 @@ public class Halt() : WatcherCard(0, CardType.Skill, CardRarity.Common, TargetTy
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new BlockVar(3, ValueProp.Move),
-        new IntVar("ExtraBlock", 9)
+        new BlockVar("ExtraBlock", 9, ValueProp.Move)
     ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<WrathStancePower>()];
+    protected override bool ShouldGlowGoldInternal => Owner != null && WatcherStanceCmd.IsInStance(Owner, WatcherStance.Wrath);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
         if (WatcherStanceCmd.IsInStance(Owner, WatcherStance.Wrath))
-            await CreatureCmd.GainBlock(Owner.Creature, DynamicVars["ExtraBlock"].BaseValue, ValueProp.Move, cardPlay);
+            await CreatureCmd.GainBlock(Owner.Creature, (BlockVar)DynamicVars["ExtraBlock"], cardPlay);
     }
 
     protected override void OnUpgrade()
@@ -289,6 +299,7 @@ public class JustLucky() : WatcherCard(0, CardType.Attack, CardRarity.Common, Ta
 public class PressurePoints() : WatcherCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<MarkPower>(8)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<MarkPower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -312,6 +323,12 @@ public class Prostrate() : WatcherCard(0, CardType.Skill, CardRarity.Common, Tar
     [
         new PowerVar<MantraPower>(2),
         new BlockVar(4, ValueProp.Move)
+    ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromPower<MantraPower>(),
+        HoverTipFactory.FromPower<DivinityStancePower>()
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -343,6 +360,8 @@ public class SashWhip() : WatcherCard(1, CardType.Attack, CardRarity.Common, Tar
         new DamageVar(8, ValueProp.Move),
         new PowerVar<WeakPower>(1)
     ];
+
+    protected override bool ShouldGlowGoldInternal => Owner != null && WatcherStanceCmd.LastCardWas(Owner, CardType.Attack);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -387,6 +406,7 @@ public class ThirdEye() : WatcherCard(1, CardType.Skill, CardRarity.Common, Targ
 public class Tranquility() : WatcherCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<CalmStancePower>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
