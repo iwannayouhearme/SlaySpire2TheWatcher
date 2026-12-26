@@ -13,12 +13,38 @@ public class CalmStancePower : WatcherPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
+
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        WatcherStanceVfx.UpdateStanceVfx(Owner, WatcherStance.Calm, playEntryBurst: true);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        if (!oldOwner.HasPower<CalmStancePower>() && !oldOwner.HasPower<WrathStancePower>() && !oldOwner.HasPower<DivinityStancePower>())
+            WatcherStanceVfx.UpdateStanceVfx(oldOwner, WatcherStance.None, playEntryBurst: false);
+        return Task.CompletedTask;
+    }
 }
 
 public class WrathStancePower : WatcherPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
+
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        WatcherStanceVfx.UpdateStanceVfx(Owner, WatcherStance.Wrath, playEntryBurst: true);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        if (!oldOwner.HasPower<CalmStancePower>() && !oldOwner.HasPower<WrathStancePower>() && !oldOwner.HasPower<DivinityStancePower>())
+            WatcherStanceVfx.UpdateStanceVfx(oldOwner, WatcherStance.None, playEntryBurst: false);
+        return Task.CompletedTask;
+    }
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
@@ -32,6 +58,19 @@ public class DivinityStancePower : WatcherPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
+
+    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
+    {
+        WatcherStanceVfx.UpdateStanceVfx(Owner, WatcherStance.Divinity, playEntryBurst: true);
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        if (!oldOwner.HasPower<CalmStancePower>() && !oldOwner.HasPower<WrathStancePower>() && !oldOwner.HasPower<DivinityStancePower>())
+            WatcherStanceVfx.UpdateStanceVfx(oldOwner, WatcherStance.None, playEntryBurst: false);
+        return Task.CompletedTask;
+    }
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {

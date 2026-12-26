@@ -378,14 +378,54 @@ def main():
         from render_watcher_spine import render_watcher_idle
         render_watcher_idle(IMG / "charui" / "watcher_combat.png")
 
-        # Purple energy orb composited from StS1 topPanel/purple layers
+        # Purple energy orb composited from StS1 topPanel/purple layers + 5 individual rotating layers
         orb = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
-        for layer in ["l4.png", "l3.png", "l2.png", "l1.png", "border.png"]:
-            li = Image.open(io.BytesIO(z.read(f"images/ui/topPanel/purple/{layer}"))).convert("RGBA")
-            orb.alpha_composite(fit_contain(li, 128, 128, pad=0))
+        layer_map = [
+            ("l4.png", "energy_layer_1.png"),
+            ("l3.png", "energy_layer_2.png"),
+            ("l2.png", "energy_layer_3.png"),
+            ("l1.png", "energy_layer_4.png"),
+            ("border.png", "energy_layer_5.png"),
+        ]
+        for jar_name, out_name in layer_map:
+            li = Image.open(io.BytesIO(z.read(f"images/ui/topPanel/purple/{jar_name}"))).convert("RGBA")
+            fitted = fit_contain(li, 128, 128, pad=0)
+            fitted.save(IMG / "charui" / out_name)
+            orb.alpha_composite(fitted)
         orb.save(IMG / "charui" / "big_energy.png")
         fit_contain(orb, 32, 32, pad=0).save(IMG / "charui" / "text_energy.png")
-        print("Extracted charui, energy orbs, and mod_image.png")
+
+        # Cross-platform white-alpha VFX sprites for Calm / Wrath / Divinity stance animations
+        import numpy as np
+        # 1. stance_aura_glow.png (256x256 soft radial glow + sacred ring)
+        gy, gx = np.ogrid[:256, :256]
+        r = np.sqrt((gx - 127.5) ** 2 + (gy - 127.5) ** 2) / 127.5
+        glow = np.clip(1.0 - r, 0.0, 1.0) ** 2.1 * 0.80
+        ring = np.exp(-((r - 0.72) / 0.055) ** 2) * 0.65
+        alpha = np.clip(glow + ring, 0.0, 1.0)
+        aura = np.ones((256, 256, 4), dtype=np.uint8) * 255
+        aura[:, :, 3] = (alpha * 255).astype(np.uint8)
+        Image.fromarray(aura, "RGBA").save(IMG / "charui" / "stance_aura_glow.png")
+
+        # 2. stance_particle_soft.png (32x32 soft glowing mote)
+        sy, sx = np.ogrid[:32, :32]
+        sr = np.sqrt((sx - 15.5) ** 2 + (sy - 15.5) ** 2) / 15.5
+        sa = np.clip(1.0 - sr, 0.0, 1.0) ** 1.8
+        soft = np.ones((32, 32, 4), dtype=np.uint8) * 255
+        soft[:, :, 3] = (sa * 255).astype(np.uint8)
+        Image.fromarray(soft, "RGBA").save(IMG / "charui" / "stance_particle_soft.png")
+
+        # 3. stance_particle_flame.png (32x48 tapered rising flame wisp)
+        fy, fx = np.ogrid[:48, :32]
+        nx = (fx - 15.5) / 12.0
+        ny = (fy - 30.0) / 22.0
+        taper = np.where(ny < 0, 1.0 + ny * 0.62, 1.0)
+        fr = np.sqrt((nx / np.maximum(0.18, taper)) ** 2 + (ny * 0.92) ** 2)
+        fa = np.clip(1.0 - fr, 0.0, 1.0) ** 1.65
+        flame = np.ones((48, 32, 4), dtype=np.uint8) * 255
+        flame[:, :, 3] = (fa * 255).astype(np.uint8)
+        Image.fromarray(flame, "RGBA").save(IMG / "charui" / "stance_particle_flame.png")
+        print("Extracted charui, 5-layer energy orb, stance VFX sprites, and mod_image.png")
 
 
 if __name__ == "__main__":

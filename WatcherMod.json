@@ -3,7 +3,7 @@
   "name": "The Watcher (观者)",
   "author": "WatcherPort",
   "description": "将《杀戮尖塔 1》的第四角色观者（The Watcher）完整移植到《杀戮尖塔 2》：姿态（平静/愤怒/神格）、真言、预见、保留、全部 75 张紫卡、8 张衍生牌、9 件遗物与 3 瓶药水，使用 1 代原版卡图与中英双语文本。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_game_version": "0.111.1",
   "has_pck": true,
   "has_dll": true,

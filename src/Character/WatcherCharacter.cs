@@ -71,4 +71,10 @@ public class WatcherCharacter : PlaceholderCharacterModel
     public override string CustomCharacterSelectIconPath => "char_select_watcher.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "char_select_watcher_locked.png".CharacterUiPath();
     public override string CustomMapMarkerPath => "map_marker_watcher.png".CharacterUiPath();
+
+    public override CustomEnergyCounter? CustomEnergyCounter => new(
+        layer => $"energy_layer_{layer}.png".CharacterUiPath(),
+        outlineColor: new Color("4a1570"),
+        burstColor: new Color("c084fc")
+    );
 }
