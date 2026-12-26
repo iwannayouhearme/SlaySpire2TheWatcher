@@ -1,0 +1,20 @@
+将《杀戮尖塔 1》的第四角色「观者（The Watcher）」完整移植到《杀戮尖塔 2》（v0.111.1）。
+
+【核心特色】
+- 三大姿态（平静 / 愤怒 / 神格）：附带跨平台光环与粒子动画特效，战中读档自动补回
+- 真言、印记、预见（基于 BaseLib ScryCmd）、保留等完整观者机制与 25 个能力（含腾跃额外回合）
+- 75 张紫卡 + 8 张衍生牌（奇迹/惩戒/安全/洞见/穿破暴力/灭除/贝塔/欧米茄）+ 5 张内部选择项（已隐藏不污染图鉴）
+- 9 件专属遗物（至纯之水、圣水、手摇鼓、二元性、泪滴吊坠盒、斗篷扣、黄金眼、紫色莲花、美琅脂）
+- 3 瓶专属药水（瓶装奇迹、姿态药水、仙馔密酒）
+- 原版 5 层紫莲动态能量球、全屏原画选人/联机读档背景、战斗/营地/商店立绘、原版卡图与遗物/能力/药水图标
+- 完整简体中文（zhs）与英文（eng）双语本地化，含侧边悬停提示（HoverTips）与条件触发金边高亮
+- 支持 Windows & macOS 跨平台多人联机（联机双方启用相同版本即可）
+
+【前置依赖】
+- 必须先订阅并启用 BaseLib（>= 3.4.10）：https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127
+
+---
+
+Full port of Slay the Spire 1's fourth character, The Watcher, to Slay the Spire 2 (v0.111.1).
+Includes all 75 purple cards, 8 token cards, 25 powers, 9 relics, 3 potions, Calm/Wrath/Divinity stance aura VFX, 5-layer purple energy orb, full UI/combat/campfire/shop visuals, HoverTips, gold glow triggers, and full Chinese/English localization.
+Requires BaseLib (>= 3.4.10). Supports Windows & macOS multiplayer co-op.

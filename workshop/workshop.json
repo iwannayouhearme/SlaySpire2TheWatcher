@@ -1,0 +1,8 @@
+{
+  "title": "The Watcher (观者) - Slay the Spire 1 Port",
+  "visibility": "friends_only",
+  "changeNote": "v1.0.3: Initial Steam Workshop release — full StS1 Watcher port with 75 cards, 8 tokens, 25 powers, 9 relics, 3 potions, 5-layer purple energy orb, Calm/Wrath/Divinity VFX, full UI/combat/campfire/shop visuals, and Chinese/English localization.",
+  "tags": ["Characters", "Cards", "Relics", "Potions"],
+  "dependencies": [3737335127],
+  "contentDescriptors": []
+}
