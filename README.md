@@ -10,7 +10,24 @@
 - **专属药水（3 瓶）**：瓶装奇迹、姿态药水、仙馔密酒。
 - **资源与本地化**：包含从《杀戮尖塔 1》提取的卡图、遗物、能力、药水、选人图标、紫球能量图标，以及完整简体中文 (`zhs`) 与英文 (`eng`) 本地化 JSON。
 
-> 说明：战斗/营地/商店骨骼动画目前通过 `BaseLib` 的 `PlaceholderCharacterModel` 复用 2 代骨架以保证兼容稳定；如需替换任何美术资源，直接替换 `WatcherMod/images/` 下对应 `.png` 后重新构建即可。
+> 说明：战斗立绘使用从《杀戮尖塔 1》Spine 骨骼渲染的透明 PNG 站姿图，选人界面显示 1 代原画全屏背景与头像；如需替换任何美术资源，直接替换 `WatcherMod/images/` 下对应 `.png` 后重新构建即可。
+
+## 安装与分享给朋友
+
+### 方式一：直接通过 GitHub Release 安装（推荐，立即可用）
+
+1. 在 Steam 创意工坊订阅 **BaseLib**（`>= 3.4.10`）。
+2. 前往本仓库 [Releases](https://github.com/iwannayouhearme/SlaySpire2TheWatcher/releases) 下载 `WatcherMod-v1.0.0.zip`。
+3. 解压出 `WatcherMod/` 文件夹，放到游戏安装目录的 `mods/` 下：
+   `<Steam安装目录>\steamapps\common\Slay the Spire 2\mods\WatcherMod\`
+   （目录内应包含 `WatcherMod.dll`、`WatcherMod.pck`、`WatcherMod.json`、`WatcherMod.pdb`）。
+4. 启动游戏，在 **设置 → 模组（Mods）** 中同时启用 **BaseLib** 与 **The Watcher (观者)**，重启游戏即可游玩（联机时双方启用相同版本即可）。
+
+### 方式二：上传到 Steam 创意工坊（好友一键订阅）
+
+- 使用官方命令行工具 [`megacrit/sts2-mod-uploader`](https://github.com/megacrit/sts2-mod-uploader)，将 `WatcherMod/` 放入工作区 `content/` 目录，配置 `workshop.json`（声明 BaseLib 依赖、可见性可设为好友可见或公开）与小于 1MB 的 `image.png` 后执行上传；
+- 或在创意工坊使用游戏内上传工具（如 **Workshop Uploader**）绑定本地 `WatcherMod` 直接提交。
+- 注：Steam 创意工坊提交后会进入 Mega Crit 的审核队列，审核通过后其他玩家即可搜索订阅。
 
 ## 环境依赖
 
